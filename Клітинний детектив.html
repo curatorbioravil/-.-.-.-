@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Клітинний детектив</title>
+<meta name="claude:search" content="Гра-вікторина з біології для підготовки до НМТ: 18 питань про бактерії та відмінності бактеріальної, рослинної й тваринної клітин: вибір відповіді, правда чи міф, відповідність. Гравець читає ознаки-докази, обирає відповідь і бачить пояснення. Наприкінці показується портфоліо з результатами по кожному типу клітин. Яскравий помаранчевий дизайн у стилі освітньої платформи, схожий на квіз або тест.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Onest:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--or:#FF5A14;--or2:#FF7E1F;--card:light-dark(#fff,#211C24);--soft:light-dark(#F3F1F5,#2D2731);--ink:light-dark(#1B1B1F,#F4F1F6);--mute:light-dark(#62606B,#B5B0BC);--line:light-dark(#3A2A22,#E9DDD5);--blue:#5B5BF5;--ok:#17945C;--bad:#D9363E;--panel:light-dark(#FFEBDA,#3A2A26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(180deg,#FF5512,#FF7A1D) fixed;color:var(--ink);font:16px/1.55 'Onest',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{text-align:center;color:#fff;padding:28px 16px 8px}
+.logo{font-weight:800;font-size:30px;letter-spacing:-1px}
+h1{font-family:'Oswald',sans-serif;font-size:clamp(40px,8vw,72px);line-height:1.05;margin:6px 0 4px;letter-spacing:.5px}
+header p{margin:0;font-weight:500;font-size:17px;opacity:.95}
+main{max-width:860px;margin:18px auto 40px;padding:0 16px}
+.card{background:var(--card);border-radius:32px;padding:clamp(18px,4vw,32px);box-shadow:0 16px 40px rgba(120,30,0,.25)}
+.ev{background:var(--panel);border:3px solid var(--line);border-radius:24px;padding:18px 20px}
+.evh{font-weight:900;font-size:15px;margin-bottom:10px;color:var(--or)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-weight:700;font-size:16px}
+.stage{background:var(--panel);border:3px solid var(--line);border-radius:24px;display:flex;align-items:center;justify-content:center;padding:14px;min-height:230px;position:relative}
+.stage svg{width:100%;max-width:420px;height:auto}
+.btn{background:var(--or);color:#fff;font-weight:800;font-size:19px;padding:14px 28px;border-radius:16px;box-shadow:0 5px 0 #C9400A;min-height:52px;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #C9400A}
+.small{font-size:14px;color:var(--mute)}
+</style>
+<header>
+  <div class="logo">znohub.</div>
+  <h1>КЛІТИННИЙ ДЕТЕКТИВ</h1>
+  <p>Бактерія, рослина чи тварина? 18 справ для підготовки до НМТ</p>
+</header>
+<main>
+<div class="card" id="app"></div>
+</main>
+<style>
+.top{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.bar{flex:1 1 200px;height:14px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);border-radius:99px;transition:width .35s}
+.pill{background:var(--soft);border-radius:99px;padding:6px 14px;font-weight:800;font-size:15px;white-space:nowrap}
+.pill b{color:var(--or)}
+.tag{display:inline-block;margin:18px 0 6px;font-size:14px;font-weight:800;color:var(--blue)}
+.q{font-size:clamp(20px,3.4vw,26px);font-weight:800;line-height:1.25;margin:0 0 16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;align-items:center;gap:12px;text-align:start;background:var(--soft);color:var(--ink);border-radius:18px;padding:14px 16px;font-weight:700;font-size:17px;min-height:60px;border:3px solid transparent;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--or)}
+.opt .k{flex:none;width:34px;height:34px;border-radius:10px;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:900}
+.opt.ok{background:light-dark(#DDF5E8,#163B2A);border-color:var(--ok)}.opt.ok .k{background:var(--ok)}
+.opt.bad{background:light-dark(#FDE2E3,#4A1C20);border-color:var(--bad)}.opt.bad .k{background:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:18px;padding:16px 18px;background:var(--soft);display:none}
+.fb.show{display:block;animation:pop .3s}
+.fb h3{margin:0 0 4px;font-size:19px}
+.fb p{margin:0 0 14px;color:var(--mute)}
+.fb.good h3{color:var(--ok)}.fb.wrong h3{color:var(--bad)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.intro{text-align:center}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 20px}
+.tc{background:var(--panel);border:3px solid var(--line);border-radius:20px;padding:16px 6px 12px;font-weight:800;font-size:16px}
+.tc b{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 8px;border-radius:18px;background:var(--c);color:#fff;font-family:'Oswald',sans-serif;font-size:36px}
+.intro p{max-width:560px;margin:0 auto 20px;color:var(--mute)}
+.rights{display:grid;gap:8px;margin-bottom:14px}
+.rights div{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 14px;font-weight:700}
+.rights .k,.mrow .k{flex:none;width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900}
+.match{display:grid;gap:10px;margin-bottom:16px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:6px 12px;align-items:center;border:3px solid var(--soft);border-radius:16px;padding:10px 14px}
+.mrow label{font-weight:800;font-size:17px}
+.mrow select{font:inherit;font-size:16px;font-weight:700;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.mrow.ok{border-color:var(--ok)}.mrow.bad{border-color:var(--bad)}
+.mfix{grid-column:1/-1;font-size:14px;font-weight:700;color:var(--bad)}.mfix:empty{display:none}
+.btn:disabled{opacity:.5;cursor:default}
+</style>
+<style>
+.score{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:var(--or);color:#fff;border-radius:24px;padding:20px 24px;margin-bottom:18px}
+.score .n{font-family:'Oswald',sans-serif;font-size:72px;line-height:1}
+.score .r{font-size:24px;font-weight:900;line-height:1.15}
+.score .s{opacity:.92;font-weight:500}
+.folio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.folio{grid-template-columns:minmax(0,1fr)}}
+.fc{background:var(--soft);border-radius:22px;padding:14px;display:flex;gap:14px;align-items:center}
+.fc .pic{flex:none;width:64px;height:64px;border-radius:18px;color:#fff;display:grid;place-items:center;font-family:'Oswald',sans-serif;font-size:34px}
+.fc h4{margin:0;font-size:18px}
+.fc .meter{height:10px;background:var(--card);border-radius:99px;margin:8px 0 4px;overflow:hidden}
+.fc .meter i{display:block;height:100%;border-radius:99px}
+.fc .st{font-size:14px;font-weight:700;color:var(--mute)}
+.tip{margin:18px 0;padding:16px 18px;border-radius:18px;background:light-dark(#EFEEFF,#24234A);color:var(--ink)}
+.tip b{color:var(--blue)}
+.log{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.log li{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600}
+.log svg{flex:none;margin-top:2px}
+.end-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+</style>
+<script>
+{
+const T={b:'Бактерія',p:'Рослина',a:'Тварина',c:'Спільне'};
+const Q=[
+{t:'b',ev:['ДНК лежить просто в цитоплазмі','Капсула зі слизу','Джгутик і пілі','Мембранних органел немає'],q:'Справа №1. Кому належать ці докази?',o:['Бактеріальна клітина','Рослинна клітина','Тваринна клітина','Клітина гриба'],x:'Ядра немає, ДНК лежить у нуклеоїді, мембранних органел немає. Капсула, джгутики й пілі — типові ознаки бактерій.'},
+{t:'p',ev:['Жорстка стінка з целюлози','Зелені пластиди','Велика центральна вакуоля','Ядро відсунуте до краю'],q:'Справа №2. А ці докази чиї?',o:['Рослинна клітина','Бактеріальна клітина','Тваринна клітина','Амеба'],x:'Целюлозна стінка, хлоропласти й велика центральна вакуоля, яка відсуває ядро до краю, — класична рослинна клітина.'},
+{t:'a',ev:['Клітинної стінки немає','Форма змінюється','Є центріолі','Запасає глікоген'],q:'Справа №3. Хто цей підозрюваний?',o:['Тваринна клітина','Рослинна клітина','Бактеріальна клітина','Ціанобактерія'],x:'Без стінки клітина гнучка й може змінювати форму. Центріолі — ознака тваринної клітини, а запасний вуглевод у неї — глікоген.'},
+{t:'b',tf:1,q:'«У бактерій немає жодної органели».',o:['Міф','Правда'],x:'Міф. Мембранних органел у бактерій справді немає, але рибосоми є — це немембранні органели.'},
+{t:'b',q:'З чого складається клітинна стінка бактерій?',o:['З муреїну','З целюлози','З хітину','З псевдомуреїну'],x:'У бактерій стінка з муреїну (пептидоглікану). Целюлоза — у рослин, хітин — у грибів, а псевдомуреїн — пастка: він є в архей.'},
+{t:'b',q:'Що допомагає бактерії активно рухатися?',o:['Джгутики','Псевдоподії','Скоротлива вакуоля','Центріолі'],x:'Бактерії рухаються за допомогою джгутиків. Псевдоподії — в амеби, скоротлива вакуоля виводить воду в протистів.'},
+{t:'b',m:[['Трансформація','Поглинання вільної ДНК із середовища'],['Кон’югація','Передача генів через прямий контакт клітин'],['Трансдукція','Перенесення генів бактеріофагами']],extra:['Поділ клітини навпіл'],q:'Відповідність: як бактерії обмінюються генами?',x:'Це горизонтальне перенесення генів — у межах одного покоління, а не від «мами до дитини». Поділ навпіл — це розмноження, а не обмін генами.'},
+{t:'p',q:'У вигляді чого рослинна клітина запасає вуглеводи?',o:['Крохмалю','Глікогену','Целюлози','Муреїну'],x:'Запасний вуглевод рослин — крохмаль. Глікоген запасають тварини й гриби, а целюлоза будує стінку, а не зберігає запаси.'},
+{t:'b',q:'Як найчастіше розмножуються бактерії?',o:['Поділом навпіл','Мітозом','Мейозом','Шизогонією'],x:'Бактерії діляться навпіл, іноді брунькуються. Мітоз і мейоз — поділи еукаріотів з ядром, а шизогонія — множинний поділ у протистів.'},
+{t:'c',ev:['Є в бактерій','Є в рослин','Є у тварин'],q:'Яка органела є в усіх трьох типах клітин?',o:['Рибосома','Ядро','Мітохондрія','Хлоропласт'],x:'Рибосоми — єдина органела, яка є і в прокаріотів, і в еукаріотів. Ядра й мітохондрій у бактерій немає.'},
+{t:'b',q:'Навіщо деяким бактеріям капсула?',o:['Для захисту й зчеплення','Для фотосинтезу','Для руху','Для зберігання ДНК'],x:'Капсула — шар слизу для захисту та зв’язку. Завдяки слизу бактерії утворюють біоплівки — спільні колонії.'},
+{t:'a',q:'Що є у тваринній клітині, але відсутнє в клітині квіткової рослини?',o:['Центріолі','Хлоропласти','Клітинна стінка','Велика центральна вакуоля'],x:'Клітинний центр із центріолями є у тварин. У вищих рослин центріолей немає, а хлоропласти, стінка й велика вакуоля — це якраз рослинні ознаки.'},
+{t:'c',tf:1,q:'«Клітинна стінка є і в бактерій, і в рослин».',o:['Правда','Міф'],x:'Правда, але з різних речовин: у бактерій — муреїн, у рослин — целюлоза. А от у тваринної клітини стінки немає.'},
+{t:'b',ev:['На світлі виділяє O₂','Ядра немає','Хлоропластів немає','Клітини зібрані в нитку'],q:'Пастка! Зелені клітини на світлі виділяють кисень, але не мають ні ядра, ні хлоропластів. Хто це?',o:['Ціанобактерія','Клітина листка','Евглена зелена','Амеба-протей'],x:'Ціанобактерії фотосинтезують на внутрішніх мембранах без хлоропластів. Кисень виділяється, бо вони, як і рослини, використовують воду. Евглена й листок мають ядро та хлоропласти.'},
+{t:'b',q:'Які бактерії живуть на коренях бобових і фіксують атмосферний азот?',o:['Бульбочкові','Молочнокислі','Залізобактерії','Кишкова паличка'],x:'Бульбочкові бактерії переводять азот повітря у сполуки, доступні рослинам. Молочнокислі — для кефіру й квашення, залізобактерії утворюють залізні руди.'},
+{t:'b',m:[['Туберкульоз','Паличка Коха'],['Холера','Холерний вібріон'],['Ботулізм','Клостридій із неправильно приготованих консервів']],extra:['Малярійний плазмодій'],q:'Відповідність: хвороба — її збудник.',x:'Усі три хвороби бактеріальні. Малярійний плазмодій — пастка: це протист, а не бактерія.'},
+{t:'a',q:'Чому тваринна клітина може змінювати форму, а рослинна — ні?',o:['Немає жорсткої клітинної стінки','Немає хлоропластів','Є центріолі','Запасає глікоген'],x:'Форму рослинної клітини фіксує целюлозна стінка. У тваринної над мембраною лише тонкий глікокалікс, тож клітина гнучка й може, наприклад, захоплювати частинки фагоцитозом.'},
+{t:'b',tf:1,q:'«Усі бактерії можуть жити лише там, де є кисень».',o:['Міф','Правда'],x:'Міф. Більшість бактерій — аероби, але є й анаероби, яким кисень не потрібен. Наприклад, клостридії, що спричиняють ботулізм і правець.'},
+];
+
+const app=document.getElementById('app');
+let i=0,score=0,res=[],order=[];
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const tick=ok=>ok?`<svg width="20" height="20" viewBox="0 0 20 20" aria-label="правильно" role="img"><circle cx="10" cy="10" r="10" fill="#17945C"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`:`<svg width="20" height="20" viewBox="0 0 20 20" aria-label="помилка" role="img"><circle cx="10" cy="10" r="10" fill="#D9363E"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+
+function intro(){
+  app.innerHTML=`<div class="intro"><div class="trio"><div class="tc" style="--c:#2F8FD8"><b>Б</b>Бактерія</div><div class="tc" style="--c:#3E9A3A"><b>Р</b>Рослина</div><div class="tc" style="--c:#D94A8C"><b>Т</b>Тварина</div></div>
+  <p>Читай докази, вирішуй, кому з трьох підозрюваних вони належать, і розкривай справи. Після кожної відповіді буде коротке пояснення, а в кінці ти отримаєш своє портфоліо детектива.</p>
+  <button class="btn" id="go">Почати розслідування</button></div>`;
+  document.getElementById('go').onclick=()=>{i=0;score=0;res=[];show()};
+}
+
+function head(d){return `<div class="top"><span class="pill">Справа <b>${i+1}</b> / ${Q.length}</span><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${Q.length}" aria-valuenow="${i}"><i style="width:${i/Q.length*100}%"></i></div><span class="pill">Бали: <b>${score}</b></span></div>
+  ${d.ev?`<div class="ev"><div class="evh">Докази у справі</div><div class="chips">${d.ev.map(e=>`<span class="chip">${e}</span>`).join('')}</div></div>`:''}
+  <span class="tag">${d.m?'Встанови відповідність':d.tf?'Правда чи міф?':'Одна правильна відповідь'} · ${T[d.t]}</span>
+  <h2 class="q">${d.q}</h2>`}
+
+function show(){
+  const d=Q[i];
+  if(d.m)return showM(d);
+  order=d.tf?d.o.map((t,k)=>({t,k})).sort((x,y)=>x.t==='Правда'?-1:1):shuf(d.o.map((t,k)=>({t,k})));
+  app.innerHTML=head(d)+`<div class="opts">${order.map((o,n)=>`<button class="opt" data-k="${o.k}"><span class="k">${'АБВГ'[n]}</span><span>${o.t}</span></button>`).join('')}</div>
+  <div class="fb" id="fb" aria-live="polite"></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b));
+}
+
+function showM(d){
+  const R=shuf([...d.m.map((p,k)=>({t:p[1],k})),...d.extra.map(t=>({t,k:-1}))]);
+  app.innerHTML=head(d)+`<div class="rights">${R.map((r,n)=>`<div><span class="k">${'АБВГД'[n]}</span>${r.t}</div>`).join('')}</div>
+  <div class="match">${d.m.map((p,k)=>`<div class="mrow" data-k="${k}"><label for="s${k}">${k+1}. ${p[0]}</label><select id="s${k}"><option value="">Обери…</option>${R.map((r,n)=>`<option value="${r.k}">${'АБВГД'[n]}</option>`).join('')}</select><div class="mfix"></div></div>`).join('')}</div>
+  <button class="btn" id="chk" disabled>Перевірити</button>
+  <div class="fb" id="fb" aria-live="polite"></div>`;
+  const sel=[...app.querySelectorAll('select')],chk=document.getElementById('chk');
+  sel.forEach(x=>x.onchange=()=>chk.disabled=sel.some(y=>!y.value));
+  chk.onclick=()=>{
+    let all=true;
+    app.querySelectorAll('.mrow').forEach((row,k)=>{const s=sel[k],ok=s.value===String(k);s.disabled=true;row.classList.add(ok?'ok':'bad');
+      if(!ok){all=false;const n=R.findIndex(r=>r.k===k);row.querySelector('.mfix').textContent='Правильно: '+'АБВГД'[n]+' — '+R[n].t}});
+    chk.remove();done(all);
+  };
+}
+
+function pick(b){
+  const ok=b.dataset.k==='0';
+  app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.k==='0')x.classList.add('ok')});
+  if(!ok)b.classList.add('bad');
+  done(ok);
+}
+
+function done(ok){
+  const d=Q[i];
+  if(ok)score++;res.push({t:d.t,ok,q:d.q});
+  const fb=document.getElementById('fb');
+  fb.className='fb show '+(ok?'good':'wrong');
+  fb.innerHTML=`<h3>${ok?['Точно в ціль!','Справу розкрито!','Так тримати!','Бездоганно!'][i%4]:'Майже! Ось підказка'}</h3><p>${d.x}</p><button class="btn" id="nx">${i<Q.length-1?'Наступна справа':'Моє портфоліо'}</button>`;
+  document.getElementById('nx').onclick=()=>{i++;i<Q.length?show():end()};
+  document.getElementById('nx').focus({preventScroll:true});
+  fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function end(){
+  const pc=score/Q.length,rank=pc===1?'Головний клітинний детектив':pc>=.8?'Детектив-профі':pc>=.5?'Стажер лабораторії':'Новачок під мікроскопом';
+  const cards=[['b','Бактерія','Б','#2F8FD8'],['p','Рослина','Р','#3E9A3A'],['a','Тварина','Т','#D94A8C'],['c','Спільне','∑','#5B5BF5']].map(([t,n,p,cl])=>{
+    const r=res.filter(x=>x.t===t),g=r.filter(x=>x.ok).length,pc=Math.round(g/r.length*100);
+    return {t,n,p,cl,g,all:r.length,pc};
+  });
+  const weak=cards.filter(c=>c.pc<100).sort((a,b)=>a.pc-b.pc)[0];
+  const col=pc=>pc===100?'#17945C':pc>=50?'#FF5A14':'#D9363E';
+  app.innerHTML=`<div class="score"><div class="n">${score}/${Q.length}</div><div><div class="r">${rank}</div><div class="s">Твоє портфоліо детектива клітин</div></div></div>
+  <div class="folio">${cards.map(c=>`<div class="fc"><div class="pic" style="background:${c.cl}">${c.p}</div><div style="flex:1"><h4>${c.n}</h4><div class="meter"><i style="width:${c.pc}%;background:${col(c.pc)}"></i></div><div class="st">${c.g} з ${c.all} · ${c.pc===100?'Тема закрита':c.pc>=50?'Майже!':'Варто повторити'}</div></div></div>`).join('')}</div>
+  <div class="tip">${weak?`<b>Що повторити:</b> тема «${weak.n}». Відкрий конспект, а якщо щось незрозуміло, запитай AI-помічника на платформі.`:`<b>Ідеально!</b> Усі справи розкрито. Можеш братися за наступну тему.`}</div>
+  <ul class="log">${res.map((r,k)=>`<li>${tick(r.ok)}<span>${k+1}. ${r.q}</span></li>`).join('')}</ul>
+  <div class="end-btns"><button class="btn" id="again">Зіграти ще раз</button></div>
+  <p class="small" style="text-align:center;margin:14px 0 0">Варіанти відповідей щоразу перемішуються.</p>`;
+  document.getElementById('again').onclick=()=>{i=0;score=0;res=[];show()};
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+intro();
+}
+</script>
+</body>
+</html>
